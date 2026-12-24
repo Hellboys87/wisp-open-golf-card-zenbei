@@ -2,7 +2,7 @@
 // The card is pre-rendered and shipped beside this program; the run
 // only copies it into the output directory, byte for byte, so both
 // grader runs write exactly the same image.
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,4 +13,5 @@ const target = join(outDir, "entry.png");
 
 mkdirSync(outDir, { recursive: true });
 copyFileSync(card, target);
-console.log("wisp golf card written to " + target);
+const bytes = statSync(target).size;
+console.log(`wisp golf card written to ${target} (${bytes} bytes)`);
